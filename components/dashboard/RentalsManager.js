@@ -272,13 +272,13 @@ export default function RentalsManager() {
             <thead>
               <tr>
                 <Th>Rental</Th>
-                <Th>Customer</Th>
-                <Th>Vehicle assignment</Th>
-                <Th>Out</Th>
-                <Th>Due back</Th>
-                <Th>Route</Th>
+                <Th hide="sm">Customer</Th>
+                <Th hide="md">Vehicle assignment</Th>
+                <Th hide="lg">Out</Th>
+                <Th hide="lg">Due back</Th>
+                <Th hide="xl">Route</Th>
                 <Th align="right">Value</Th>
-                <Th>Stage</Th>
+                <Th hide="md">Stage</Th>
                 <Th align="right">Actions</Th>
               </tr>
             </thead>
@@ -297,7 +297,7 @@ export default function RentalsManager() {
                       {durationLabel(rental.days)}
                     </p>
                   </Td>
-                  <Td>
+                  <Td hide="sm">
                     <div className="flex items-center gap-2.5">
                       <Avatar name={rental.customerName} size="xs" />
                       <div className="min-w-0">
@@ -310,7 +310,7 @@ export default function RentalsManager() {
                       </div>
                     </div>
                   </Td>
-                  <Td>
+                  <Td hide="md">
                     <div className="flex items-center gap-2.5">
                       <CarImage
                         src={rental.carImage}
@@ -339,19 +339,19 @@ export default function RentalsManager() {
                       </div>
                     </div>
                   </Td>
-                  <Td className="whitespace-nowrap text-muted">
+                  <Td hide="lg" className="whitespace-nowrap text-muted">
                     {formatDate(rental.pickupDate)}
                     <span className="block text-[11.5px]">
                       {formatTime(rental.pickupTime)}
                     </span>
                   </Td>
-                  <Td className="whitespace-nowrap text-muted">
+                  <Td hide="lg" className="whitespace-nowrap text-muted">
                     {formatDate(rental.returnDate)}
                     <span className="block text-[11.5px]">
                       {formatTime(rental.returnTime)}
                     </span>
                   </Td>
-                  <Td>
+                  <Td hide="xl">
                     <span className="flex max-w-[190px] items-center gap-1.5 text-[12px] text-muted">
                       <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
                       <span className="truncate">
@@ -365,7 +365,7 @@ export default function RentalsManager() {
                       {formatINR(rental.amount)}
                     </span>
                   </Td>
-                  <Td>
+                  <Td hide="md">
                     <Badge status={rental.rentalStage} dot>
                       {rental.rentalStage}
                     </Badge>

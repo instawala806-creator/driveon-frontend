@@ -117,7 +117,9 @@ export default function BookingSearchForm({ className }) {
         className
       )}
     >
-      <div className="grid divide-y divide-line lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:divide-x lg:divide-y-0">
+      {/* Four cells abreast need about 1280px before the labels start
+          wrapping, so below xl the bar stacks instead of cramping. */}
+      <div className="grid divide-y divide-line xl:grid-cols-[repeat(4,minmax(0,1fr))_auto] xl:divide-x xl:divide-y-0">
         <Cell icon={MapPin} label="Pickup Location" error={errors.pickupLocation}>
           <div className="flex items-center gap-1">
             <select

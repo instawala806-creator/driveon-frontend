@@ -109,12 +109,12 @@ export default function RecentBookingsTable({
             <tr>
               <Th>Booking ID</Th>
               <Th>Customer</Th>
-              <Th>Vehicle</Th>
-              <Th>Pickup</Th>
-              <Th>Return</Th>
-              <Th>Pickup location</Th>
+              <Th hide="md">Vehicle</Th>
+              <Th hide="lg">Pickup</Th>
+              <Th hide="xl">Return</Th>
+              <Th hide="xl">Pickup location</Th>
               <Th align="right">Amount</Th>
-              <Th>Status</Th>
+              <Th hide="sm">Status</Th>
               <Th align="right">Actions</Th>
             </tr>
           </thead>
@@ -128,7 +128,11 @@ export default function RecentBookingsTable({
                 </Td>
                 <Td>
                   <div className="flex items-center gap-2.5">
-                    <Avatar name={booking.customerName} size="xs" />
+                    <Avatar
+                      name={booking.customerName}
+                      size="xs"
+                      className="hidden sm:grid"
+                    />
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-semibold text-ink">
                         {booking.customerName}
@@ -139,19 +143,19 @@ export default function RecentBookingsTable({
                     </div>
                   </div>
                 </Td>
-                <Td>
+                <Td hide="md">
                   <p className="truncate font-semibold text-ink">{booking.carName}</p>
                   <p className="truncate text-[11.5px] text-muted">
                     {booking.carCategory} · {booking.days}d
                   </p>
                 </Td>
-                <Td className="whitespace-nowrap text-muted">
+                <Td hide="lg" className="whitespace-nowrap text-muted">
                   {formatDate(booking.pickupDate)}
                 </Td>
-                <Td className="whitespace-nowrap text-muted">
+                <Td hide="xl" className="whitespace-nowrap text-muted">
                   {formatDate(booking.returnDate)}
                 </Td>
-                <Td>
+                <Td hide="xl">
                   <span className="block max-w-[200px] truncate text-muted">
                     {booking.pickupLocation}
                   </span>
@@ -161,7 +165,7 @@ export default function RecentBookingsTable({
                     {formatINR(booking.amount)}
                   </span>
                 </Td>
-                <Td>
+                <Td hide="sm">
                   <Badge status={booking.status} dot>
                     {booking.status}
                   </Badge>

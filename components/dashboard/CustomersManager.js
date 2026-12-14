@@ -179,13 +179,13 @@ export default function CustomersManager() {
             <thead>
               <tr>
                 <Th>Customer</Th>
-                <Th>Contact</Th>
-                <Th>City</Th>
-                <Th>Tier</Th>
-                <Th align="center">Bookings</Th>
+                <Th hide="lg">Contact</Th>
+                <Th hide="xl">City</Th>
+                <Th hide="sm">Tier</Th>
+                <Th align="center" hide="md">Bookings</Th>
                 <Th align="right">Total spend</Th>
-                <Th>Last booking</Th>
-                <Th>Status</Th>
+                <Th hide="xl">Last booking</Th>
+                <Th hide="lg">Status</Th>
                 <Th align="right">Actions</Th>
               </tr>
             </thead>
@@ -205,19 +205,19 @@ export default function CustomersManager() {
                       </div>
                     </div>
                   </Td>
-                  <Td>
+                  <Td hide="lg">
                     <p className="truncate text-[12.5px] text-ink">{customer.email}</p>
                     <p className="truncate text-[11.5px] text-muted">
                       {customer.phone}
                     </p>
                   </Td>
-                  <Td className="text-muted">{customer.city}</Td>
-                  <Td>
+                  <Td hide="xl" className="text-muted">{customer.city}</Td>
+                  <Td hide="sm">
                     <Badge variant={TIER_TONE[customer.tier] || "neutral"}>
                       {customer.tier}
                     </Badge>
                   </Td>
-                  <Td align="center" className="font-semibold">
+                  <Td hide="md" align="center" className="font-semibold">
                     {customer.totalBookings}
                   </Td>
                   <Td align="right">
@@ -225,10 +225,10 @@ export default function CustomersManager() {
                       {formatINR(customer.totalSpend)}
                     </span>
                   </Td>
-                  <Td className="whitespace-nowrap text-muted">
+                  <Td hide="xl" className="whitespace-nowrap text-muted">
                     {formatDate(customer.lastBooking)}
                   </Td>
-                  <Td>
+                  <Td hide="lg">
                     <Badge
                       status={
                         customer.status === "Verified"

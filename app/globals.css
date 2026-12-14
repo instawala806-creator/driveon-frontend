@@ -60,6 +60,16 @@
     border-color: var(--color-line);
   }
 
+  /* Flex and grid items default to min-width:auto, so one wide descendant —
+     a long label, a data table — pushes the whole track past the viewport.
+     Zeroing it lets tracks shrink; anything that must stay wide uses a
+     min-w-* utility or shrink-0, both of which still win over this. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -113,6 +123,24 @@
 /* ==========================================================================
    Utilities
    ========================================================================== */
+
+@utility scroll-x-hint {
+  /* `local` layers scroll with the content, `scroll` ones stay put, so the
+     shadows show only on the side that still has table left to reveal. */
+  background:
+    linear-gradient(to right, var(--color-surface) 40%, transparent) left center /
+      28px 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface) 40%, transparent) right center /
+      28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(23, 23, 23, 0.16), transparent)
+      left center / 12px 100% no-repeat scroll,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        rgba(23, 23, 23, 0.16),
+        transparent
+      )
+      right center / 12px 100% no-repeat scroll;
+}
 
 @utility no-scrollbar {
   scrollbar-width: none;

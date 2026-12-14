@@ -231,13 +231,13 @@ export default function FleetManager() {
             <thead>
               <tr>
                 <Th>Vehicle</Th>
-                <Th>Category</Th>
-                <Th>Registration</Th>
-                <Th>Fuel / gearbox</Th>
-                <Th align="center">Seats</Th>
+                <Th hide="sm">Category</Th>
+                <Th hide="lg">Registration</Th>
+                <Th hide="md">Fuel / gearbox</Th>
+                <Th align="center" hide="xl">Seats</Th>
                 <Th align="right">Per day</Th>
-                <Th align="right">Deposit</Th>
-                <Th>Status</Th>
+                <Th align="right" hide="xl">Deposit</Th>
+                <Th hide="md">Status</Th>
                 <Th align="right">Actions</Th>
               </tr>
             </thead>
@@ -264,14 +264,14 @@ export default function FleetManager() {
                       </div>
                     </div>
                   </Td>
-                  <Td>
+                  <Td hide="sm">
                     <Badge variant="neutral">{car.category}</Badge>
                   </Td>
-                  <Td className="whitespace-nowrap text-muted">{car.registration}</Td>
-                  <Td className="whitespace-nowrap text-muted">
+                  <Td hide="lg" className="whitespace-nowrap text-muted">{car.registration}</Td>
+                  <Td hide="md" className="whitespace-nowrap text-muted">
                     {car.fuel} · {car.transmission}
                   </Td>
-                  <Td align="center" className="text-muted">
+                  <Td hide="xl" align="center" className="text-muted">
                     {car.seats}
                   </Td>
                   <Td align="right">
@@ -279,10 +279,10 @@ export default function FleetManager() {
                       {formatINR(car.pricePerDay)}
                     </span>
                   </Td>
-                  <Td align="right" className="text-muted">
+                  <Td hide="xl" align="right" className="text-muted">
                     {formatINR(car.securityDeposit)}
                   </Td>
-                  <Td>
+                  <Td hide="md">
                     <Badge status={car.availability} dot>
                       {car.availability}
                     </Badge>

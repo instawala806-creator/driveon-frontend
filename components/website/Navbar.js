@@ -59,7 +59,10 @@ export default function Navbar() {
         <div className="grid h-18 grid-cols-[auto_1fr_auto] items-center gap-4 py-3">
           <Logo />
 
-          <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Primary">
+          <nav
+            className="col-start-2 hidden items-center justify-center gap-1 lg:flex"
+            aria-label="Primary"
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -82,7 +85,11 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* Pinned to the last column: the nav above is display:none below
+              lg, which drops it out of the grid entirely, so without this
+              the actions would auto-place into the middle 1fr track and sit
+              against the logo instead of the right edge. */}
+          <div className="col-start-3 flex items-center justify-self-end gap-2">
             <a
               href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}
               className="hidden h-11 items-center gap-2 rounded-pill border border-line bg-surface px-4 text-[13px] font-semibold text-ink transition hover:border-ink xl:inline-flex"
