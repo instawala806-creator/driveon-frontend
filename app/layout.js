@@ -33,7 +33,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full bg-cream text-ink flex flex-col overflow-x-hidden">
         <ToastProvider>{children}</ToastProvider>
       </body>
