@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DriveOn — Design System
+   Premium automotive rental platform. Cream / white / yellow / black.
+   ========================================================================== */
+
+@theme {
+  /* --- Brand palette ------------------------------------------------- */
+  --color-cream: #f7f6f1;
+  --color-cream-deep: #f1efe6;
+  --color-surface: #ffffff;
+  --color-accent: #e9c928;
+  --color-accent-strong: #d4b51e;
+  --color-accent-soft: #f5edc9;
+  --color-ink: #171717;
+  --color-ink-soft: #2e2e2e;
+  --color-muted: #777777;
+  --color-muted-light: #9a9a9a;
+  --color-line: #eae8df;
+  --color-line-strong: #dcd8c7;
+  --color-success: #39a66a;
+  --color-success-soft: #e6f4ec;
+  --color-danger: #e35d5d;
+  --color-danger-soft: #fbeaea;
+  --color-warning: #d9a441;
+  --color-warning-soft: #faf0dc;
+  --color-info: #4a7ab5;
+  --color-info-soft: #e9f0f8;
+
+  /* --- Typography ----------------------------------------------------- */
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Radii ----------------------------------------------------------- */
+  --radius-field: 14px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* --- Elevation -------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgba(23, 23, 23, 0.04),
+    0 4px 16px rgba(23, 23, 23, 0.04);
+  --shadow-card: 0 2px 4px rgba(23, 23, 23, 0.03),
+    0 12px 32px rgba(23, 23, 23, 0.06);
+  --shadow-lift: 0 4px 8px rgba(23, 23, 23, 0.04),
+    0 24px 48px rgba(23, 23, 23, 0.1);
+  --shadow-inset-line: inset 0 0 0 1px var(--color-line);
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.011em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  /* Remove native spinners on number inputs */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* Native date/time pickers inherit brand ink */
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: light;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  &::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* Reusable surface recipes ------------------------------------------------ */
+
+@layer components {
+  .do-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  /* Brand checkbox — tick drawn with a mask so it inherits the ink colour. */
+  .do-check {
+    appearance: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border-radius: 6px;
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+    position: relative;
+  }
+  .do-check:hover {
+    border-color: var(--color-ink);
+  }
+  .do-check:checked {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .do-check:checked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+  }
+  .do-check:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Brand range slider used by the fleet price filter. */
+  .do-range {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-cream-deep);
+    outline: none;
+    cursor: pointer;
+  }
+  .do-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    border: 3px solid var(--color-accent);
+    box-shadow: 0 2px 6px rgba(23, 23, 23, 0.2);
+    cursor: grab;
+    transition: transform 0.15s ease;
+  }
+  .do-range::-webkit-slider-thumb:active {
+    transform: scale(1.12);
+    cursor: grabbing;
+  }
+  .do-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    border: 3px solid var(--color-accent);
+    cursor: grab;
+  }
+  .do-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-cream-deep);
+  }
+
+  .do-grid-lines {
+    background-image: linear-gradient(
+        to right,
+        rgba(23, 23, 23, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Recharts polish ---------------------------------------------------------- */
+
+.recharts-surface:focus,
+.recharts-wrapper:focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value {
+  font-size: 12px;
+  fill: var(--color-muted);
+}
+.recharts-default-tooltip {
+  border-radius: 14px !important;
+}
+
+/* Respect reduced motion --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
